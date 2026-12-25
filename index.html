@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIREA STYLE | ميريا ستايل - ملابس وإكسسوارات نسائية في السودان</title>
+<meta name="description" content="MIREA STYLE متجر إلكتروني للملابس والنظارات والحقائب والإكسسوارات والأحذية والجمال للنساء في السودان. Your Style. Your World.">
+<meta name="keywords" content="ميريا ستايل, ملابس نسائية, حقائب نسائية, نظارات, إكسسوارات, السودان">
+<meta property="og:title" content="MIREA STYLE | ميريا ستايل">
+<meta property="og:description" content="كل ما يعبر عن أناقتك في مكان واحد.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#720D32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Cairo', 'sans-serif'] },
+  colors: { burgundy: '#720D32', rose: '#D995A9', blush: '#F7E5EA', cream: '#FFF9F5', charcoal: '#292329' }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  .placeholder-art { background: linear-gradient(135deg, #F7E5EA 0%, #D995A9 100%); }
+  .field { border: 1px solid #F7E5EA; border-radius: 12px; padding: 10px 12px; background: #fff; width: 100%; font-size: 15px; }
+  .field:focus { outline: 2px solid #D995A9; outline-offset: 1px; }
+  .field.err { border-color: #b91c1c; }
+  .btn-main { background: #720D32; color: #fff; }
+  .btn-main:hover { background: #5a0a27; }
+  .btn-main:disabled { opacity: .5; cursor: not-allowed; }
+  .lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(114,13,50,.12); }
+  .drawer { transition: transform .3s ease; }
+  .zoomable { cursor: zoom-in; transition: transform .3s ease; }
+  .zoomable.zoomed { transform: scale(1.6); cursor: zoom-out; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: sp .7s linear infinite; vertical-align: -2px; margin-left: 6px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .drawer, .lift, .zoomable { transition: none; } .spin { animation: none; } }
+</style>
+</head>
+<body class="bg-cream font-sans text-charcoal antialiased">
+
+
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blush">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex flex-col leading-tight shrink-0">
+      <span class="text-burgundy font-black text-base tracking-wide">MIREA STYLE</span>
+      <span class="text-[11px] text-charcoal/70">ميريا ستايل</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-4 text-sm font-semibold">
+      <a href="#top" class="hover:text-burgundy">الرئيسية</a>
+      <a href="#products" data-filtercat="clothes" class="hover:text-burgundy">الملابس</a>
+      <a href="#products" data-filtercat="glasses" class="hover:text-burgundy">النظارات</a>
+      <a href="#products" data-filtercat="bags" class="hover:text-burgundy">الحقائب</a>
+      <a href="#products" data-filtercat="accessories" class="hover:text-burgundy">الإكسسوارات</a>
+      <a href="#products" data-filtercat="shoes" class="hover:text-burgundy">الأحذية</a>
+      <a href="#products" data-filtercat="beauty" class="hover:text-burgundy">الجمال والعناية</a>
+      <a href="#contact" class="hover:text-burgundy">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-1">
+      <button id="searchToggle" aria-label="بحث" class="p-2 rounded-full hover:bg-blush text-lg">🔍</button>
+      <button id="favBtn" aria-label="المفضلة" class="relative p-2 rounded-full hover:bg-blush text-lg">♡
+        <span id="favCount" class="hidden absolute -top-1 -left-1 bg-burgundy text-white text-[10px] rounded-full w-5 h-5 grid place-items-center">0</span>
+      </button>
+      <button id="cartBtn" aria-label="سلة التسوق" class="relative p-2 rounded-full hover:bg-blush text-lg">🛍️
+        <span id="cartCount" class="hidden absolute -top-1 -left-1 bg-burgundy text-white text-[10px] rounded-full w-5 h-5 grid place-items-center">0</span>
+      </button>
+      <a href="#checkout" class="hidden sm:inline-block btn-main rounded-full px-4 py-2 text-sm font-bold">اطلبي الآن</a>
+      <button id="menuBtn" aria-label="القائمة" class="lg:hidden p-2 text-2xl">☰</button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden border-t border-blush bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <input id="searchInput" type="search" placeholder="ابحثي باسم المنتج أو القسم..." class="field">
+    </div>
+  </div>
+  <nav id="mobileMenu" class="hidden lg:hidden border-t border-blush bg-white">
+    <div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm font-semibold">
+      <a href="#top" class="py-1">الرئيسية</a>
+      <a href="#products" data-filtercat="clothes" class="py-1">الملابس</a>
+      <a href="#products" data-filtercat="glasses" class="py-1">النظارات</a>
+      <a href="#products" data-filtercat="bags" class="py-1">الحقائب</a>
+      <a href="#products" data-filtercat="accessories" class="py-1">الإكسسوارات</a>
+      <a href="#products" data-filtercat="shoes" class="py-1">الأحذية</a>
+      <a href="#products" data-filtercat="beauty" class="py-1">الجمال والعناية</a>
+      <a href="#contact" class="py-1">تواصل معنا</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="bg-gradient-to-l from-blush via-cream to-cream">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-burgundy font-bold mb-2">Your Style. Your World.</p>
+        <h1 class="text-4xl md:text-6xl font-black leading-tight text-burgundy">MIREA STYLE</h1>
+        <p class="mt-3 text-xl md:text-2xl font-bold">كل ما تحتاجينه من الأناقة في مكان واحد.</p>
+        <p class="mt-3 text-charcoal/75 leading-relaxed max-w-md">اكتشفي أحدث صيحات الموضة والمنتجات النسائية المختارة بعناية لتعبّر عن أسلوبك وشخصيتك.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#products" class="btn-main rounded-full px-6 py-3 font-bold">تسوقي الآن</a>
+          <a href="#categories" class="rounded-full px-6 py-3 font-bold border border-burgundy text-burgundy hover:bg-blush">اكتشفي الأقسام</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="placeholder-art rounded-3xl aspect-square grid place-items-center text-6xl">👗</div>
+        <div class="placeholder-art rounded-3xl aspect-square grid place-items-center text-6xl mt-8">👜</div>
+        <div class="placeholder-art rounded-3xl aspect-square grid place-items-center text-6xl -mt-4">🕶️</div>
+        <div class="placeholder-art rounded-3xl aspect-square grid place-items-center text-6xl mt-4">💍</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-black text-burgundy mb-6">تسوّقي حسب القسم</h2>
+    <div id="catGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="bg-white py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-3 flex-wrap mb-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black text-burgundy">المنتجات</h2>
+          <p class="text-xs text-charcoal/60 mt-1">المنتجات الحالية تجريبية للعرض، وستُستبدل بالمنتجات الحقيقية قبل الإطلاق.</p>
+        </div>
+        <p id="resultCount" class="text-sm text-charcoal/60"></p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
+        <select id="catSelect" class="field" aria-label="القسم"></select>
+        <select id="sortSel" class="field" aria-label="ترتيب">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+          <option value="newest">الأحدث</option>
+        </select>
+        <input id="minP" type="number" min="0" inputmode="numeric" placeholder="أقل سعر" class="field" aria-label="أقل سعر">
+        <input id="maxP" type="number" min="0" inputmode="numeric" placeholder="أعلى سعر" class="field" aria-label="أعلى سعر">
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
+        <div id="chips" class="flex gap-2"></div>
+        <span class="w-px h-6 bg-blush mx-1"></span>
+        <button id="stockToggle" aria-pressed="false" class="chip-btn whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold border border-blush bg-white">المتوفر فقط</button>
+        <button id="favToggle" aria-pressed="false" class="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold border border-blush bg-white">المفضلة</button>
+        <button id="clearFilters" class="whitespace-nowrap text-xs underline text-charcoal/70">إعادة ضبط</button>
+      </div>
+
+      <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"></div>
+      <p id="empty" class="hidden text-center text-charcoal/60 py-12">لا توجد منتجات تطابق بحثك. جربي تغيير الفلاتر.</p>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout" class="bg-blush py-12">
+    <div class="max-w-2xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-burgundy text-center">إتمام الطلب</h2>
+      <p class="text-center text-charcoal/75 mt-2 mb-6 text-sm">اختاري منتجاتك، ثم أدخلي بياناتك. سنرسل طلبك عبر واتساب لتأكيده.</p>
+
+      <div class="bg-white rounded-3xl p-5 md:p-6 shadow-sm mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-black">ملخص الطلب</h3>
+          <button id="editCart" class="text-xs underline text-burgundy">تعديل السلة</button>
+        </div>
+        <ul id="sumItems" class="space-y-2 border-b border-blush pb-3 mb-3"></ul>
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between"><span>إجمالي المنتجات</span><span id="sumSub">0</span></div>
+          <div class="flex justify-between"><span>رسوم التوصيل</span><span id="sumFee"></span></div>
+          <div class="flex justify-between font-black text-burgundy text-base pt-1"><span>الإجمالي</span><span id="sumTotal"></span></div>
+        </div>
+      </div>
+
+      <form id="checkoutForm" novalidate class="bg-white rounded-3xl p-5 md:p-6 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-semibold block mb-1" for="f-name">الاسم الكامل *</label>
+          <input id="f-name" name="name" autocomplete="name" class="field"><p data-err="name" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div>
+          <label class="text-sm font-semibold block mb-1" for="f-phone">رقم الهاتف *</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" class="field"><p data-err="phone" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div>
+          <label class="text-sm font-semibold block mb-1" for="f-wa">رقم واتساب *</label>
+          <input id="f-wa" name="wa" type="tel" inputmode="tel" dir="ltr" class="field"><p data-err="wa" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div>
+          <label class="text-sm font-semibold block mb-1" for="f-state">الولاية *</label>
+          <input id="f-state" name="state" class="field"><p data-err="state" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div>
+          <label class="text-sm font-semibold block mb-1" for="f-city">المدينة أو المنطقة *</label>
+          <input id="f-city" name="city" class="field"><p data-err="city" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div>
+          <span class="text-sm font-semibold block mb-1">طريقة الاستلام *</span>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-2 border border-blush rounded-xl p-3 cursor-pointer text-sm"><input type="radio" name="delivery" value="home"> توصيل للمنزل</label>
+            <label class="flex items-center gap-2 border border-blush rounded-xl p-3 cursor-pointer text-sm"><input type="radio" name="delivery" value="pickup"> استلام من نقطة الاستلام</label>
+          </div>
+          <p data-err="delivery" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div id="addrBox" class="hidden sm:col-span-2">
+          <label class="text-sm font-semibold block mb-1" for="f-addr">العنوان بالتفصيل *</label>
+          <input id="f-addr" name="address" class="field" placeholder="الحي، الشارع، أقرب معلم"><p data-err="address" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div class="sm:col-span-2">
+          <span class="text-sm font-semibold block mb-1">طريقة الدفع *</span>
+          <div id="payBox" class="grid gap-2"></div>
+          <p data-err="payment" class="text-xs text-red-800 mt-1"></p>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-sm font-semibold block mb-1" for="f-notes">ملاحظات إضافية</label>
+          <textarea id="f-notes" name="notes" rows="2" class="field"></textarea>
+        </div>
+        <p data-err="cart" class="sm:col-span-2 text-xs text-red-800"></p>
+        <div id="formStatus" class="sm:col-span-2 hidden"></div>
+        <button id="submitBtn" type="submit" class="sm:col-span-2 btn-main rounded-full py-3 font-bold disabled:opacity-50">تأكيد الطلب عبر واتساب</button>
+        <a id="waFallback" href="#" target="_blank" rel="noopener" class="hidden sm:col-span-2 text-center rounded-full py-3 font-bold border border-green-700 text-green-800">أرسلي الطلب مباشرة عبر واتساب</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-6 items-center">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-black text-burgundy">تواصلي معنا</h2>
+      <p class="text-charcoal/75 mt-2">لأي استفسار عن المنتجات أو الطلبات، راسلينا عبر واتساب.</p>
+      <a id="waContact" href="#" target="_blank" rel="noopener" class="inline-block mt-4 rounded-full bg-green-700 text-white px-6 py-3 font-bold">واتساب: 0129412501</a>
+    </div>
+    <div class="flex gap-3 md:justify-end">
+      <a id="s-instagram" target="_blank" rel="noopener" class="rounded-full border border-blush px-4 py-2 text-sm font-bold">Instagram</a>
+      <a id="s-facebook" target="_blank" rel="noopener" class="rounded-full border border-blush px-4 py-2 text-sm font-bold">Facebook</a>
+      <a id="s-tiktok" target="_blank" rel="noopener" class="rounded-full border border-blush px-4 py-2 text-sm font-bold">TikTok</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-charcoal text-cream/90">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <p class="text-xl font-black text-white">MIREA STYLE</p>
+      <p class="text-rose">ميريا ستايل</p>
+      <p class="text-cream/70 mt-2">Your Style. Your World.</p>
+      <p class="text-cream/70">كل ما يعبر عن أناقتك في مكان واحد.</p>
+    </div>
+    <div>
+      <p class="font-bold text-white mb-3">الأقسام</p>
+      <ul class="space-y-2">
+        <li><a href="#products" data-filtercat="clothes" class="hover:text-rose">الملابس</a></li>
+        <li><a href="#products" data-filtercat="glasses" class="hover:text-rose">النظارات</a></li>
+        <li><a href="#products" data-filtercat="bags" class="hover:text-rose">الحقائب</a></li>
+        <li><a href="#products" data-filtercat="accessories" class="hover:text-rose">الإكسسوارات</a></li>
+        <li><a href="#products" data-filtercat="shoes" class="hover:text-rose">الأحذية</a></li>
+        <li><a href="#products" data-filtercat="beauty" class="hover:text-rose">الجمال والعناية</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold text-white mb-3">معلومات</p>
+      <ul class="space-y-2 text-cream/80">
+        <li><button data-page="من نحن" class="hover:text-rose">من نحن</button></li>
+        <li><button data-page="سياسة التوصيل" class="hover:text-rose">سياسة التوصيل</button></li>
+        <li><button data-page="سياسة الاستبدال والاسترجاع" class="hover:text-rose">سياسة الاستبدال والاسترجاع</button></li>
+        <li><button data-page="سياسة الخصوصية" class="hover:text-rose">سياسة الخصوصية</button></li>
+        <li><button data-page="شروط الاستخدام" class="hover:text-rose">شروط الاستخدام</button></li>
+        <li><button data-admin class="hover:text-rose">لوحة الإدارة (محلية)</button></li>
+      </ul>
+      <p class="mt-4 text-cream/60">السودان</p>
+    </div>
+  </div>
+  <div class="border-t border-cream/10 text-center text-xs text-cream/50 py-4">© 2026 MIREA STYLE. جميع الحقوق محفوظة.</div>
+</footer>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 relative">
+    <button id="modalClose" aria-label="إغلاق" class="absolute top-3 left-3 text-2xl z-10">×</button>
+    <div id="pBody"></div>
+  </div>
+</div>
+
+<div id="pageModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative">
+    <button id="pageClose" aria-label="إغلاق" class="absolute top-3 left-3 text-2xl">×</button>
+    <h2 id="pageTitle" class="text-xl font-black text-burgundy mb-3"></h2>
+    <p id="pageBody" class="text-sm leading-relaxed text-charcoal/80"></p>
+  </div>
+</div>
+
+<div id="cartOverlay" class="hidden fixed inset-0 z-40 bg-charcoal/50"></div>
+<aside id="cartDrawer" class="drawer fixed top-0 left-0 h-full w-full max-w-sm bg-white z-50 -translate-x-full flex flex-col shadow-xl" aria-label="سلة التسوق">
+  <div class="flex items-center justify-between p-4 border-b border-blush">
+    <h3 class="font-black text-burgundy text-lg">سلة التسوق</h3>
+    <button id="cartClose" aria-label="إغلاق" class="text-2xl">×</button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div class="border-t border-blush p-4 space-y-3">
+    <div class="flex justify-between font-bold"><span>إجمالي المنتجات</span><span id="cartTotal">0</span></div>
+    <button id="cartGo" data-go="checkout" class="btn-main w-full rounded-full py-3 font-bold disabled:opacity-50">متابعة الطلب</button>
+  </div>
+</aside>
+
+<a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"
+   class="fixed bottom-5 left-5 z-30 bg-green-700 text-white rounded-full w-14 h-14 grid place-items-center text-2xl shadow-lg">💬</a>
+
+<div id="adminView" class="hidden fixed inset-0 z-[70] bg-cream overflow-y-auto" role="dialog" aria-modal="true" aria-label="لوحة الإدارة">
+  <header class="sticky top-0 bg-white border-b border-blush z-10">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <h2 class="font-black text-burgundy">لوحة الإدارة</h2>
+      <button data-a="close" class="rounded-full px-3 py-1.5 text-sm border border-blush">إغلاق</button>
+    </div>
+  </header>
+  <div class="max-w-5xl mx-auto px-4 py-4">
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 text-xs rounded-xl p-3 mb-4">
+      هذه اللوحة تعمل على هذا الجهاز فقط. ليست نظام إدارة آمناً، ولا تحمي البيانات بكلمة مرور، ولا تتزامن بين الأجهزة. الحماية الحقيقية والتزامن يحتاجان إلى Backend وقاعدة بيانات مثل Supabase مع تسجيل دخول للمدير.
+    </div>
+    <nav class="flex gap-2 mb-4 overflow-x-auto">
+      <button data-tab="products" class="adm-tab whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold border border-blush bg-white">المنتجات</button>
+      <button data-tab="orders" class="adm-tab whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold border border-blush bg-white">الطلبات</button>
+      <button data-tab="stats" class="adm-tab whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold border border-blush bg-white">الإحصائيات</button>
+    </nav>
+    <div id="admBody"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script>
+/* ============ SETTINGS (عدّلي هنا) ============ */
+const CONFIG = {
+  waNumber: '249129412501',          // واتساب الطلبات والاستفسارات
+  currency: 'SDG',
+  orderEndpoint: '',                 // رابط استقبال الطلبات الحقيقي. فارغ = الطلب يُرسل عبر واتساب فقط.
+  deliveryFee: null,                 // null = رسوم التوصيل تُحدد لاحقاً. ضعي رقماً عند اعتماده.
+  payments: [
+    { id: 'cod', label: 'الدفع عند الاستلام', on: true },
+    { id: 'bank', label: 'التحويل البنكي / بنكك', on: true, note: 'تُرسل بيانات التحويل بعد تأكيد الطلب' }
+  ],
+  social: { instagram: '', facebook: '', tiktok: '' }   // أضيفي الروابط عند توفرها
+};
+
+/* ============ CATALOG ============ */
+// بيانات تجريبية للعرض فقط، وليست منتجات حقيقية. استبدليها بالمنتجات الفعلية.
+// imgs: روابط صور حقيقية عند توفرها (تُعرض بدل الرمز).
+const CATS = [
+  { key: 'clothes', name: 'الملابس', icon: '👗' },
+  { key: 'glasses', name: 'النظارات', icon: '🕶️' },
+  { key: 'bags', name: 'الحقائب', icon: '👜' },
+  { key: 'accessories', name: 'الإكسسوارات', icon: '💍' },
+  { key: 'shoes', name: 'الأحذية', icon: '👠' },
+  { key: 'beauty', name: 'الجمال والعناية', icon: '🌸' }
+];
+const SEED_PRODUCTS = [
+  { id: 1, name: 'فستان ساتان أنيق', cat: 'clothes', desc: 'قصة عصرية وخامة ناعمة تناسب المناسبات.', kw: 'فستان سهرة', price: 85000, old: 99000, colors: ['عنابي', 'وردي', 'أسود'], sizes: ['S', 'M', 'L', 'XL'], qty: 12, badge: 'offer', added: '2026-12-01', icon: '👗', imgs: [] },
+  { id: 2, name: 'عباية كريب فاخرة', cat: 'clothes', desc: 'عباية محتشمة بتفاصيل أنيقة وقماش مريح.', kw: 'عباية', price: 72000, old: 0, colors: ['كحلي', 'بيج', 'عنابي'], sizes: ['M', 'L', 'XL'], qty: 8, badge: 'new', added: '2026-12-10', icon: '🧥', imgs: [] },
+  { id: 3, name: 'نظارة شمسية كات آي', cat: 'glasses', desc: 'إطار أنثوي بعدسات تحمي من الشمس.', kw: 'شمسية نظارة', price: 35000, old: 42000, colors: ['ذهبي', 'أسود', 'وردي'], sizes: ['واحد'], qty: 3, badge: 'offer', added: '2026-11-20', icon: '🕶️', imgs: [] },
+  { id: 4, name: 'حقيبة يد جلدية', cat: 'bags', desc: 'حقيبة عملية بتصميم عصري وجيوب داخلية.', kw: 'شنطة يد', price: 64000, old: 0, colors: ['عنابي', 'بيج', 'أسود'], sizes: ['واحد'], qty: 6, badge: null, added: '2026-11-05', icon: '👜', imgs: [] },
+  { id: 5, name: 'حقيبة كروس صغيرة', cat: 'bags', desc: 'خفيفة ومناسبة للخروج اليومي.', kw: 'كروس شنطة', price: 41000, old: 48000, colors: ['وردي', 'أسود'], sizes: ['واحد'], qty: 0, badge: null, added: '2026-10-28', icon: '👛', imgs: [] },
+  { id: 6, name: 'طقم مجوهرات ناعم', cat: 'accessories', desc: 'قطعتان بتصميم هادئ يكمل أي إطلالة.', kw: 'مجوهرات حلق', price: 22000, old: 0, colors: ['ذهبي', 'فضي'], sizes: ['واحد'], qty: 15, badge: 'new', added: '2026-12-15', icon: '💍', imgs: [] },
+  { id: 7, name: 'حذاء كعب متوسط', cat: 'shoes', desc: 'كعب مريح وتصميم أنيق للمناسبات والعمل.', kw: 'كعب حذاء', price: 58000, old: 66000, colors: ['عنابي', 'أسود', 'بيج'], sizes: ['37', '38', '39', '40', '41'], qty: 5, badge: 'offer', added: '2026-11-15', icon: '👠', imgs: [] },
+  { id: 8, name: 'عطر ورد مركّز', cat: 'beauty', desc: 'رائحة ورد ناعمة تدوم طويلاً.', kw: 'عطر ورد', price: 18000, old: 0, colors: ['افتراضي'], sizes: ['واحد'], qty: 20, badge: null, added: '2026-12-05', icon: '🌸', imgs: [] }
+];
+
+/* ============ HELPERS ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = n => Number(n).toLocaleString('en-US') + ' ' + CONFIG.currency;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const prod = id => PRODUCTS.find(p => p.id === +id);
+const catOf = key => CATS.find(c => c.key === key);
+const discount = p => p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+const BADGE = { new: 'جديد', best: 'الأكثر مبيعاً', offer: 'عرض خاص' };
+const defaultF = () => ({ cat: 'all', q: '', min: '', max: '', stock: false, favOnly: false, sort: 'default' });
+
+function loadProducts() {
+  const saved = load('mirea_products', null);
+  return Array.isArray(saved) && saved.length ? saved
+    : SEED_PRODUCTS.map(p => ({ ...p, colors: [...p.colors], sizes: [...p.sizes], imgs: [...p.imgs] }));
+}
+let PRODUCTS = loadProducts();
+
+let cart = (Array.isArray(load('mirea_cart', [])) ? load('mirea_cart', []) : []).filter(i => { const p = prod(i.id); return p && Number.isInteger(+i.qty) && +i.qty > 0 && p.qty > 0; }).map(i => ({ ...i, qty: Math.min(+i.qty, prod(i.id).qty) })); // [{key,id,color,size,qty}]
+let favs = Array.isArray(load('mirea_fav', [])) ? load('mirea_fav', []).filter(id => !!prod(id)) : [];
+let F = defaultF();
+
+function toast(msg, type = 'ok') {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = `fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] text-sm px-4 py-2 rounded-full shadow ${type === 'err' ? 'bg-red-800 text-white' : 'bg-charcoal text-white'}`;
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+
+/* ============ WHATSAPP ============ */
+const waLink = text => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(text)}`;
+const waInquiry = p => waLink(`مرحباً MIREA STYLE، أريد الاستفسار عن:\n${p.name}\n${location.href.split('#')[0]}#p${p.id}`);
+
+/* ============ CATALOG RENDER ============ */
+function mediaHTML(p) {
+  if (p.imgs && p.imgs.length && /^https?:\/\//i.test(p.imgs[0])) return `<img src="${esc(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder-art w-full h-full grid place-items-center text-6xl',textContent:'🛍️'}))">`;
+  return `<div class="placeholder-art w-full h-full grid place-items-center text-6xl">${esc(p.icon || '🛍️')}</div>`;
+}
+function cardHTML(p) {
+  const off = discount(p);
+  const out = p.qty <= 0;
+  const low = !out && p.qty <= 5;
+  return `<article class="lift bg-white rounded-2xl border border-blush overflow-hidden flex flex-col ${out ? 'opacity-70' : ''}">
+    <div class="relative aspect-square cursor-pointer" data-open="${p.id}">
+      ${mediaHTML(p)}
+      ${p.badge && BADGE[p.badge] ? `<span class="absolute top-2 right-2 bg-burgundy text-white text-[11px] rounded-full px-2 py-0.5">${BADGE[p.badge]}</span>` : ''}
+      ${off ? `<span class="absolute top-2 left-2 bg-rose text-charcoal text-[11px] rounded-full px-2 py-0.5 font-bold">-${off}%</span>` : ''}
+      ${out ? `<span class="absolute inset-x-0 bottom-0 bg-charcoal/80 text-white text-xs text-center py-1.5">غير متوفر حالياً</span>` : ''}
+      <button data-fav="${p.id}" aria-label="إضافة إلى المفضلة" class="absolute bottom-2 left-2 bg-white/95 rounded-full w-9 h-9 grid place-items-center text-lg">${favs.includes(p.id) ? '♥' : '♡'}</button>
+    </div>
+    <div class="p-3 flex flex-col flex-1">
+      <p class="text-[11px] text-rose font-bold">${esc(catOf(p.cat)?.name || 'أخرى')}</p>
+      <h3 class="font-bold text-sm leading-snug cursor-pointer" data-open="${p.id}">${esc(p.name)}</h3>
+      <div class="mt-1 flex items-baseline gap-2 flex-wrap">
+        <span class="font-black text-burgundy text-sm">${money(p.price)}</span>
+        ${p.old > p.price ? `<span class="text-[11px] line-through text-charcoal/40">${money(p.old)}</span>` : ''}
+      </div>
+      ${low ? `<p class="text-[11px] text-red-800 mt-1">متبقي ${p.qty} قطع فقط</p>` : ''}
+      <button data-add="${p.id}" ${out ? 'disabled' : ''} class="btn-main rounded-full text-xs font-bold py-2 mt-3 disabled:opacity-50">أضيفي إلى السلة</button>
+    </div>
+  </article>`;
+}
+
+function renderCategories() {
+  $('#catGrid').innerHTML = CATS.map(c => {
+    const n = PRODUCTS.filter(p => p.cat === c.key).length;
+    return `<button data-filtercat="${c.key}" class="lift bg-white rounded-2xl border border-blush p-3 text-center">
+      <div class="placeholder-art rounded-xl aspect-[4/3] grid place-items-center text-4xl mb-2">${c.icon}</div>
+      <p class="font-bold text-sm">${c.name}</p>
+      <p class="text-[11px] text-charcoal/60">${n ? n + ' منتج' : 'قريباً'}</p>
+    </button>`;
+  }).join('');
+  $('#catSelect').innerHTML = `<option value="all">كل الأقسام</option>` + CATS.map(c => `<option value="${c.key}">${c.name}</option>`).join('');
+}
+
+function filtered() {
+  const q = F.q.trim().toLowerCase();
+  let list = PRODUCTS.filter(p =>
+    (F.cat === 'all' || p.cat === F.cat) &&
+    (!q || String(p.name || '').toLowerCase().includes(q) || String(p.desc || '').toLowerCase().includes(q) || String(p.kw || '').toLowerCase().includes(q) || (catOf(p.cat)?.name || '').includes(q)) &&
+    (F.min === '' || p.price >= +F.min) &&
+    (F.max === '' || p.price <= +F.max) &&
+    (!F.stock || p.qty > 0) &&
+    (!F.favOnly || favs.includes(p.id))
+  );
+  if (F.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+  if (F.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+  if (F.sort === 'newest') list.sort((a, b) => b.added.localeCompare(a.added));
+  return list;
+}
+
+const chipClass = on => `whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold border ${on ? 'bg-burgundy text-white border-burgundy' : 'border-blush bg-white'}`;
+
+function renderProducts() {
+  const list = filtered();
+  $('#grid').innerHTML = list.map(cardHTML).join('');
+  $('#empty').classList.toggle('hidden', list.length > 0);
+  $('#resultCount').textContent = `عدد المنتجات: ${list.length}`;
+  $('#favToggle').className = chipClass(F.favOnly);
+  $('#favToggle').setAttribute('aria-pressed', F.favOnly);
+  $('#stockToggle').className = chipClass(F.stock);
+  $('#stockToggle').setAttribute('aria-pressed', F.stock);
+  $$('[data-chip]').forEach(b => b.className = chipClass(F.cat === b.dataset.chip));
+  $('#catSelect').value = F.cat;
+}
+
+function renderChips() {
+  $('#chips').innerHTML = [{ key: 'all', name: 'الكل' }, ...CATS].map(c =>
+    `<button data-chip="${c.key}" class="${chipClass(false)}">${c.name}</button>`).join('');
+}
+
+/* ============ FAVORITES ============ */
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  store('mirea_fav', favs);
+  const c = $('#favCount'); c.textContent = favs.length; c.classList.toggle('hidden', !favs.length);
+  renderProducts();
+  toast(favs.includes(id) ? 'تمت الإضافة إلى المفضلة' : 'تمت الإزالة من المفضلة');
+}
+
+/* ============ PRODUCT MODAL ============ */
+function openProduct(id) {
+  const p = prod(id); if (!p) return;
+  const out = p.qty <= 0;
+  const off = discount(p);
+  $('#pBody').innerHTML = `
+    <div class="overflow-hidden rounded-2xl bg-blush mb-3 cursor-zoom-in" id="pMedia">
+      <div class="zoomable">${mediaHTML(p)}</div>
+    </div>
+    <p class="text-xs text-rose font-bold">${esc(catOf(p.cat)?.name || 'أخرى')}</p>
+    <h2 class="text-xl font-black text-burgundy">${esc(p.name)}</h2>
+    <p class="text-sm text-charcoal/70 mt-1">${esc(p.desc)}</p>
+    <div class="mt-3 flex items-baseline gap-2 flex-wrap">
+      <span class="text-lg font-black">${money(p.price)}</span>
+      ${p.old > p.price ? `<span class="text-sm line-through text-charcoal/40">${money(p.old)}</span><span class="text-xs bg-rose px-2 py-0.5 rounded-full font-bold">خصم ${off}%</span>` : ''}
+    </div>
+    <p class="mt-2 text-sm font-bold ${out ? 'text-red-800' : 'text-green-800'}">${out ? 'غير متوفر حالياً' : `متوفر (${p.qty} قطعة)`}</p>
+    <label class="block mt-4 text-sm font-semibold">اللون
+      <select id="pColor" class="field mt-1">${p.colors.map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
+    <label class="block mt-3 text-sm font-semibold">المقاس
+      <select id="pSize" class="field mt-1">${p.sizes.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>
+    <label class="block mt-3 text-sm font-semibold">الكمية
+      <input id="pQty" type="number" min="1" max="${Math.max(1, p.qty)}" value="1" class="field mt-1"></label>
+    <div class="mt-5 grid grid-cols-2 gap-2">
+      <button id="pAdd" ${out ? 'disabled' : ''} class="btn-main rounded-full py-3 font-bold disabled:opacity-50">أضيفي إلى السلة</button>
+      <button id="pFav" class="rounded-full py-3 font-bold border border-burgundy text-burgundy">${favs.includes(p.id) ? '♥ في المفضلة' : '♡ المفضلة'}</button>
+      <a href="${waInquiry(p)}" target="_blank" rel="noopener" class="col-span-2 text-center rounded-full py-3 font-bold border border-green-700 text-green-800">استفسار عن هذا المنتج عبر واتساب</a>
+    </div>
+    ${relatedHTML(p)}`;
+  const m = $('#modal'); m.classList.remove('hidden'); m.classList.add('flex');
+  $('#pMedia').onclick = () => $('#pMedia .zoomable').classList.toggle('zoomed');
+  $('#pAdd').onclick = () => {
+    const qty = Math.max(1, Math.min(p.qty, +$('#pQty').value || 1));
+    addToCart(p.id, $('#pColor').value, $('#pSize').value, qty);
+  };
+  $('#pFav').onclick = () => { toggleFav(p.id); openProduct(p.id); };
+  $$('#pBody [data-open]').forEach(el => el.onclick = () => openProduct(+el.dataset.open));
+}
+function relatedHTML(p) {
+  let rel = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat);
+  if (rel.length < 2) rel = [...rel, ...PRODUCTS.filter(x => x.id !== p.id && x.cat !== p.cat)];
+  rel = rel.slice(0, 4);
+  if (!rel.length) return '';
+  return `<h3 class="mt-6 font-black text-burgundy">منتجات مشابهة</h3>
+    <div class="grid grid-cols-2 gap-2 mt-2">${rel.map(x => `<button data-open="${x.id}" class="text-right bg-white rounded-xl border border-blush p-2"><div class="placeholder-art aspect-square rounded-lg grid place-items-center text-3xl mb-1">${x.icon}</div><p class="text-xs font-bold">${esc(x.name)}</p><p class="text-[11px] text-burgundy font-bold">${money(x.price)}</p></button>`).join('')}</div>`;
+}
+function closeProduct() { const m = $('#modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+/* ============ CART ============ */
+function addToCart(id, color, size, qty = 1) {
+  const p = prod(id); if (!p || p.qty <= 0) return toast('هذا المنتج غير متوفر حالياً', 'err');
+  const key = `${id}|${color}|${size}`;
+  const it = cart.find(i => i.key === key);
+  const have = it ? it.qty : 0;
+  const next = Math.min(p.qty, have + qty);
+  if (it) it.qty = next; else cart.push({ key, id, color, size, qty: next });
+  if (have + qty > p.qty) toast(`الكمية المتوفرة ${p.qty} فقط`, 'err');
+  else toast('تمت الإضافة إلى السلة');
+  persistCart();
+}
+function changeQty(key, delta) {
+  const it = cart.find(i => i.key === key); if (!it) return;
+  const p = prod(it.id);
+  if (delta > 0 && it.qty >= p.qty) return toast(`الكمية المتوفرة ${p.qty} فقط`, 'err');
+  it.qty = Math.max(1, it.qty + delta);
+  persistCart();
+}
+function removeItem(key) { cart = cart.filter(i => i.key !== key); persistCart(); }
+function subtotal() { return cart.reduce((s, i) => { const p = prod(i.id); return s + (p ? p.price * i.qty : 0); }, 0); }
+function persistCart() { store('mirea_cart', cart); renderCart(); }
+
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const c = $('#cartCount'); c.textContent = count; c.classList.toggle('hidden', !count);
+  $('#cartItems').innerHTML = cart.length ? cart.map(i => {
+    const p = prod(i.id);
+    return `<div class="flex gap-3 border border-blush rounded-xl p-2">
+      <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden">${mediaHTML(p)}</div>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-sm truncate">${esc(p.name)}</p>
+        <p class="text-[11px] text-charcoal/60">${esc(i.color)} · ${esc(i.size)}</p>
+        <p class="text-sm font-bold text-burgundy">${money(p.price * i.qty)}</p>
+        <div class="mt-1 flex items-center gap-2">
+          <button data-dec="${i.key}" aria-label="تقليل" class="w-7 h-7 rounded-full border border-blush">−</button>
+          <span class="text-sm w-6 text-center">${i.qty}</span>
+          <button data-inc="${i.key}" aria-label="زيادة" class="w-7 h-7 rounded-full border border-blush">+</button>
+          <button data-rm="${i.key}" class="mr-auto text-xs text-red-800 underline">حذف</button>
+        </div>
+      </div></div>`;
+  }).join('') : `<p class="text-center text-charcoal/60 py-10">سلتك فارغة حالياً.</p>`;
+  $('#cartTotal').textContent = money(subtotal());
+  $('#cartGo').disabled = !cart.length;
+  renderCheckoutSummary();
+}
+function openCart(open) {
+  $('#cartDrawer').classList.toggle('-translate-x-full', !open);
+  $('#cartOverlay').classList.toggle('hidden', !open);
+}
+
+/* ============ CHECKOUT ============ */
+function renderCheckoutSummary() {
+  $('#sumItems').innerHTML = cart.length ? cart.map(i => {
+    const p = prod(i.id);
+    return p ? `<li class="flex justify-between gap-2 text-sm"><span>${esc(p.name)} · ${esc(i.color)} · ${esc(i.size)} × ${i.qty}</span><span class="font-bold whitespace-nowrap">${money(p.price * i.qty)}</span></li>` : '';
+  }).join('') : `<li class="text-sm text-charcoal/60">لا توجد منتجات. أضيفي منتجات أولاً.</li>`;
+  const delivery = $('input[name="delivery"]:checked')?.value;
+  const fee = delivery === 'pickup' ? 0 : CONFIG.deliveryFee;
+  $('#sumSub').textContent = money(subtotal());
+  $('#sumFee').textContent = fee === null ? (delivery === 'home' ? 'يُحدد عند التأكيد' : 'يُحدد بعد اختيار الاستلام') : money(fee);
+  $('#sumTotal').textContent = fee === null ? `${money(subtotal())} + التوصيل` : money(subtotal() + fee);
+  $('#submitBtn').disabled = !cart.length;
+}
+function initPayments() {
+  const firstOn = CONFIG.payments.find(x => x.on)?.id;
+  $('#payBox').innerHTML = CONFIG.payments.map(p => `
+    <label class="flex items-start gap-2 border border-blush rounded-xl p-3 ${p.on ? 'cursor-pointer' : 'opacity-60'}">
+      <input type="radio" name="payment" value="${p.id}" ${p.on ? '' : 'disabled'} ${p.id === firstOn ? 'checked' : ''} class="mt-1">
+      <span class="text-sm font-semibold">${esc(p.label)}${!p.on && p.note ? `<span class="block text-xs font-normal text-charcoal/60">${esc(p.note)}</span>` : ''}</span>
+    </label>`).join('');
+}
+function readForm() {
+  const d = Object.fromEntries(new FormData($('#checkoutForm')).entries());
+  ['name', 'state', 'city', 'address', 'notes'].forEach(k => d[k] = (d[k] || '').trim());
+  d.phone = (d.phone || '').replace(/[\s-]/g, '');
+  d.wa = (d.wa || '').replace(/[\s-]/g, '');
+  return d;
+}
+function validate(d) {
+  const e = {};
+  if (d.name.length < 3) e.name = 'أدخلي الاسم الكامل (3 أحرف على الأقل)';
+  if (!/^\+?\d{9,13}$/.test(d.phone)) e.phone = 'أدخلي رقم هاتف صحيحاً (أرقام فقط)';
+  if (!/^\+?\d{9,13}$/.test(d.wa)) e.wa = 'أدخلي رقم واتساب صحيحاً (أرقام فقط)';
+  if (!d.state) e.state = 'أدخلي الولاية';
+  if (!d.city) e.city = 'أدخلي المدينة أو المنطقة';
+  if (!d.delivery) e.delivery = 'اختاري طريقة الاستلام';
+  if (d.delivery === 'home' && d.address.length < 5) e.address = 'أدخلي العنوان بالتفصيل للتوصيل';
+  if (!d.payment || !CONFIG.payments.some(p => p.id === d.payment && p.on)) e.payment = 'اختاري طريقة دفع متاحة';
+  if (!cart.length) e.cart = 'السلة فارغة. أضيفي منتجات أولاً.';
+  return e;
+}
+function showErrors(e) {
+  $$('#checkoutForm [data-err]').forEach(x => x.textContent = '');
+  $$('#checkoutForm .field').forEach(x => x.classList.remove('err'));
+  Object.entries(e).forEach(([k, msg]) => {
+    const el = $(`#checkoutForm [data-err="${k}"]`); if (el) el.textContent = msg;
+    const inp = $(`#checkoutForm [name="${k}"]`); if (inp) inp.classList.add('err');
+  });
+  const first = Object.keys(e).find(k => k !== 'cart');
+  if (first) { const el = $(`#checkoutForm [name="${first}"]`); if (el) el.focus(); }
+}
+function buildMessage(d, no) {
+  const sub = subtotal();
+  const pay = CONFIG.payments.find(p => p.id === d.payment)?.label || d.payment;
+  const fee = d.delivery === 'pickup' ? 0 : CONFIG.deliveryFee;
+  const lines = [
+    'طلب جديد - MIREA STYLE', `رقم الطلب: ${no}`, '',
+    `الاسم: ${d.name}`, `الهاتف: ${d.phone}`, `واتساب: ${d.wa}`,
+    `الولاية: ${d.state}`, `المدينة/المنطقة: ${d.city}`,
+    `العنوان: ${d.delivery === 'home' ? d.address : 'استلام من نقطة الاستلام'}`, '', 'المنتجات:'
+  ];
+  cart.forEach((i, n) => {
+    const p = prod(i.id);
+    lines.push(`${n + 1}. ${p.name} | اللون: ${i.color} | المقاس: ${i.size} | الكمية: ${i.qty} | السعر: ${money(p.price)} | الإجمالي: ${money(p.price * i.qty)}`);
+  });
+  lines.push('', `إجمالي المنتجات: ${money(sub)}`,
+    `رسوم التوصيل: ${fee == null ? 'سيتم تحديدها عند التأكيد' : money(fee)}`,
+    `المبلغ النهائي: ${fee == null ? money(sub) + ' + التوصيل' : money(sub + fee)}`,
+    `طريقة الاستلام: ${d.delivery === 'home' ? 'توصيل للمنزل' : 'استلام من نقطة الاستلام'}`,
+    `طريقة الدفع: ${pay}`, `ملاحظات: ${d.notes || 'لا توجد'}`);
+  return lines.join('\n');
+}
+function setStatus(text, kind) {
+  const m = $('#formStatus');
+  m.textContent = text;
+  m.className = `sm:col-span-2 text-sm rounded-xl p-3 ${kind === 'ok' ? 'bg-green-50 text-green-900' : kind === 'err' ? 'bg-red-50 text-red-900' : 'bg-blush text-charcoal'}`;
+}
+/* ============ PAGES (مسودات بانتظار اعتماد النص) ============ */
+const PAGES = {
+  'من نحن': 'MIREA STYLE متجر إلكتروني للملابس والإكسسوارات النسائية. النص التعريفي الكامل يُضاف بعد اعتماده.',
+  'سياسة التوصيل': 'مناطق التوصيل ورسومه ومدته تُحدَّد وتُنشر بعد اعتمادها. (مسودة)',
+  'سياسة الاستبدال والاسترجاع': 'سيتم نشر سياسة الاستبدال والاسترجاع بعد اعتمادها. (مسودة)',
+  'سياسة الخصوصية': 'سيتم نشر سياسة الخصوصية بعد اعتمادها. (مسودة)',
+  'شروط الاستخدام': 'سيتم نشر شروط الاستخدام بعد اعتمادها. (مسودة)'
+};
+function openPage(title) {
+  $('#pageTitle').textContent = title;
+  $('#pageBody').textContent = PAGES[title] || '';
+  const m = $('#pageModal'); m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closePage() { const m = $('#pageModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+/* ============ EVENTS ============ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-add],[data-fav],[data-filtercat],[data-chip],[data-inc],[data-dec],[data-rm],[data-go],[data-page],[data-admin]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.open) return openProduct(+d.open);
+  if (d.add) { const p = prod(d.add); return addToCart(p.id, p.colors[0], p.sizes[0], 1); }
+  if (d.fav) return toggleFav(+d.fav);
+  if (d.filtercat) { F.cat = d.filtercat; renderProducts(); $('#products').scrollIntoView(); return; }
+  if (d.chip) { F.cat = d.chip; renderProducts(); return; }
+  if (d.inc) return changeQty(d.inc, 1);
+  if (d.dec) return changeQty(d.dec, -1);
+  if (d.rm) return removeItem(d.rm);
+  if (d.go === 'checkout') { openCart(false); return $('#checkout').scrollIntoView(); }
+  if (d.admin !== undefined) return openAdmin();
+  if (d.page) return openPage(d.page);
+});
+
+$('#searchToggle').onclick = () => { const b = $('#searchBar'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden')) $('#searchInput').focus(); };
+$('#searchInput').addEventListener('input', e => { F.q = e.target.value; renderProducts(); });
+$('#catSelect').onchange = e => { F.cat = e.target.value; renderProducts(); };
+$('#minP').oninput = e => { F.min = e.target.value; renderProducts(); };
+$('#maxP').oninput = e => { F.max = e.target.value; renderProducts(); };
+$('#sortSel').onchange = e => { F.sort = e.target.value; renderProducts(); };
+$('#stockToggle').onclick = () => { F.stock = !F.stock; renderProducts(); };
+$('#favToggle').onclick = () => { F.favOnly = !F.favOnly; renderProducts(); };
+$('#clearFilters').onclick = () => {
+  F = defaultF();
+  $('#searchInput').value = ''; $('#minP').value = ''; $('#maxP').value = ''; $('#sortSel').value = 'default';
+  renderProducts();
+};
+$('#menuBtn').onclick = () => $('#mobileMenu').classList.toggle('hidden');
+$('#cartBtn').onclick = () => openCart(true);
+$('#cartClose').onclick = () => openCart(false);
+$('#cartOverlay').onclick = () => openCart(false);
+$('#editCart').onclick = () => openCart(true);
+$('#favBtn').onclick = () => { F.favOnly = true; renderProducts(); $('#products').scrollIntoView(); toast(favs.length ? `لديك ${favs.length} منتج في المفضلة` : 'المفضلة فارغة'); };
+$('#modalClose').onclick = closeProduct;
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeProduct(); };
+$('#pageClose').onclick = closePage;
+$('#pageModal').onclick = e => { if (e.target.id === 'pageModal') closePage(); };
+$('#checkoutForm').addEventListener('submit', submitOrder);
+$('#checkoutForm').addEventListener('input', e => {
+  if (!e.target.name) return;
+  e.target.classList.remove('err');
+  const x = $(`#checkoutForm [data-err="${e.target.name}"]`); if (x) x.textContent = '';
+});
+$('#checkoutForm').addEventListener('change', e => {
+  if (e.target.name === 'delivery') { $('#addrBox').classList.toggle('hidden', e.target.value !== 'home'); renderCheckoutSummary(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeProduct(); closePage(); openCart(false); closeAdmin(); } });
+
+/* ============ ORDERS ============ */
+// تحذير: الطلبات هنا تُحفظ في متصفح هذا الجهاز فقط. الحفظ الحقيقي يحتاج Backend.
+const ADM_STATUSES = ['بانتظار تأكيد واتساب', 'جديد', 'قيد المراجعة', 'تم التأكيد', 'قيد التجهيز', 'تم الشحن', 'مكتمل', 'ملغي'];
+let orders = load('mirea_orders', []);
+
+function makeOrder(d, via) {
+  const now = new Date();
+  const ymd = [String(now.getFullYear()).slice(-2), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('');
+  let no;
+  do { no = 'MS-' + ymd + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+  while (orders.some(o => o.no === no));
+  const sub = subtotal();
+  const fee = d.delivery === 'pickup' ? 0 : CONFIG.deliveryFee;
+  return {
+    no, at: now.toISOString(), status: via === 'خادم' ? 'جديد' : 'بانتظار تأكيد واتساب', via, sub,
+    fee,
+    total: fee == null ? null : sub + fee,
+    items: cart.map(i => {
+      const p = prod(i.id);
+      return { id: p.id, name: p.name, color: i.color, size: i.size, qty: i.qty, unit: p.price, line: p.price * i.qty };
+    }),
+    customer: {
+      name: d.name, phone: d.phone, wa: d.wa, state: d.state, city: d.city,
+      address: d.address, delivery: d.delivery, payment: d.payment, notes: d.notes
+    }
+  };
+}
+function saveOrder(o) { orders = [o, ...orders].slice(0, 500); store('mirea_orders', orders); }
+
+async function submitOrder(e) {
+  e.preventDefault();
+  const d = readForm();
+  const errs = validate(d);
+  showErrors(errs);
+  if (Object.keys(errs).length) { setStatus('يرجى تصحيح الحقول المعلّمة قبل إرسال الطلب.', 'err'); return; }
+
+  $('#waFallback').classList.add('hidden');
+  const btn = $('#submitBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>جاري التجهيز...';
+  const order = makeOrder(d, CONFIG.orderEndpoint ? 'خادم' : 'واتساب');
+  const message = buildMessage(d, order.no);
+
+  try {
+    if (CONFIG.orderEndpoint) {
+      const res = await fetch(CONFIG.orderEndpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order, text: message })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      saveOrder(order);
+      setStatus(`تم استلام طلبك بنجاح. رقم طلبك: ${order.no}. سنتواصل معك لتأكيد التفاصيل.`, 'ok');
+      cart = []; persistCart(); e.target.reset(); initPayments();
+    } else {
+      const waWindow = window.open(waLink(message), '_blank');
+      if (waWindow) waWindow.opener = null;
+      saveOrder(order); // سجل محلي بحالة انتظار؛ لا يعني أن العميل أرسل الرسالة فعلياً.
+      if (!waWindow) {
+        const fb = $('#waFallback'); fb.href = waLink(message); fb.classList.remove('hidden');
+        setStatus(`تم تجهيز الطلب رقم ${order.no}، لكن المتصفح منع فتح واتساب تلقائياً. اضغطي زر الإرسال أدناه. الطلب بانتظار تأكيد واتساب.`, 'info');
+      } else {
+        setStatus(`تم تجهيز الطلب رقم ${order.no} وفتح واتساب. اضغطي إرسال داخل واتساب لإكمال الطلب. سيظل الطلب بانتظار التأكيد حتى نتلقى رسالتك.`, 'info');
+      }
+    }
+  } catch {
+    setStatus('تعذّر إرسال الطلب الآن. تحققي من الاتصال وحاولي مرة أخرى، أو أرسلي طلبك مباشرة عبر واتساب.', 'err');
+    const fb = $('#waFallback'); fb.href = waLink(message); fb.classList.remove('hidden');
+  } finally {
+    btn.disabled = !cart.length; btn.textContent = 'تأكيد الطلب عبر واتساب';
+  }
+}
+
+/* ============ ADMIN (محلية على هذا الجهاز فقط، وليست آمنة) ============ */
+let admin = { tab: 'products', showForm: false, editId: null, q: '' };
+
+function refreshShop() { renderCategories(); renderChips(); renderProducts(); renderCart(); }
+function saveProducts() { store('mirea_products', PRODUCTS); }
+function openAdmin() { $('#adminView').classList.remove('hidden'); document.body.style.overflow = 'hidden'; renderAdmin(); }
+function closeAdmin() {
+  $('#adminView').classList.add('hidden'); document.body.style.overflow = '';
+  if (location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search);
+}
+function renderAdmin() {
+  $$('.adm-tab').forEach(b => b.className = `adm-tab whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold border ${b.dataset.tab === admin.tab ? 'bg-burgundy text-white border-burgundy' : 'border-blush bg-white'}`);
+  $('#admBody').innerHTML = admin.tab === 'products' ? admProducts() : admin.tab === 'orders' ? admOrders() : admStats();
+}
+
+function admProducts() {
+  const low = PRODUCTS.filter(p => p.qty > 0 && p.qty <= 5).length;
+  const out = PRODUCTS.filter(p => p.qty <= 0).length;
+  const head = `<div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+    <p class="text-sm text-charcoal/70">المنتجات: ${PRODUCTS.length} · منخفض المخزون: ${low} · غير متوفر: ${out}</p>
+    ${admin.showForm ? '' : '<button data-a="new" class="btn-main rounded-full px-4 py-2 text-sm font-bold">إضافة منتج</button>'}</div>`;
+  if (admin.showForm) return head + admProductForm(admin.editId ? prod(admin.editId) : null);
+  return head + `<div class="overflow-x-auto bg-white rounded-2xl border border-blush">
+    <table class="w-full text-sm min-w-[680px]">
+      <thead class="bg-blush text-right"><tr>
+        <th class="p-2">الرقم</th><th class="p-2">المنتج</th><th class="p-2">القسم</th><th class="p-2">السعر</th>
+        <th class="p-2">قبل الخصم</th><th class="p-2">المخزون</th><th class="p-2">الحالة</th><th class="p-2">الشارة</th><th class="p-2"></th>
+      </tr></thead>
+      <tbody>${PRODUCTS.map(p => `<tr class="border-t border-blush">
+        <td class="p-2">${p.id}</td>
+        <td class="p-2 font-bold">${esc(p.name)}</td>
+        <td class="p-2">${esc(catOf(p.cat)?.name || 'أخرى')}</td>
+        <td class="p-2">${money(p.price)}</td>
+        <td class="p-2">${p.old > p.price ? money(p.old) : '-'}</td>
+        <td class="p-2"><input type="number" min="0" step="1" value="${p.qty}" data-qty="${p.id}" class="field w-20 py-1" aria-label="المخزون"></td>
+        <td class="p-2">${p.qty > 0 ? 'متوفر' : 'غير متوفر'}</td>
+        <td class="p-2">${p.badge ? BADGE[p.badge] : '-'}</td>
+        <td class="p-2 whitespace-nowrap"><button data-a="edit" data-id="${p.id}" class="underline text-burgundy">تعديل</button> · <button data-a="del" data-id="${p.id}" class="underline text-red-800">حذف</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function admProductForm(p) {
+  const v = p || { name: '', cat: 'clothes', desc: '', price: '', old: '', qty: '', badge: '', colors: [], sizes: [], icon: '🛍️', imgs: [] };
+  return `<div id="admForm" class="bg-white rounded-2xl border border-blush p-4 grid sm:grid-cols-2 gap-3">
+    <label class="text-sm font-semibold">اسم المنتج *<input name="name" class="field mt-1" value="${esc(v.name)}"></label>
+    <label class="text-sm font-semibold">القسم *<select name="cat" class="field mt-1">${CATS.map(c => `<option value="${c.key}" ${c.key === v.cat ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>
+    <label class="text-sm font-semibold">السعر (SDG) *<input name="price" type="number" min="0" step="1" class="field mt-1" value="${v.price}"></label>
+    <label class="text-sm font-semibold">السعر قبل الخصم (اتركيه فارغاً إن لم يوجد)<input name="old" type="number" min="0" step="1" class="field mt-1" value="${v.old || ''}"></label>
+    <label class="text-sm font-semibold">الكمية المتوفرة *<input name="qty" type="number" min="0" step="1" class="field mt-1" value="${v.qty}"></label>
+    <label class="text-sm font-semibold">الشارة<select name="badge" class="field mt-1"><option value="">بدون</option>${Object.entries(BADGE).map(([k, l]) => `<option value="${k}" ${k === v.badge ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="text-sm font-semibold sm:col-span-2">الوصف<textarea name="desc" rows="2" class="field mt-1">${esc(v.desc)}</textarea></label>
+    <label class="text-sm font-semibold">الألوان (مفصولة بفاصلة) *<input name="colors" class="field mt-1" value="${esc(v.colors.join('، '))}"></label>
+    <label class="text-sm font-semibold">المقاسات (مفصولة بفاصلة) *<input name="sizes" class="field mt-1" value="${esc(v.sizes.join('، '))}"></label>
+    <label class="text-sm font-semibold">رمز الصورة (يظهر إن لم توجد صور)<input name="icon" class="field mt-1" value="${esc(v.icon)}"></label>
+    <label class="text-sm font-semibold">روابط الصور (مفصولة بفاصلة)<input name="imgs" dir="ltr" class="field mt-1" value="${esc((v.imgs || []).join(', '))}"></label>
+    <p id="admErr" class="sm:col-span-2 text-xs text-red-800"></p>
+    <div class="sm:col-span-2 flex gap-2">
+      <button type="button" data-a="save" class="btn-main rounded-full px-5 py-2 font-bold">حفظ المنتج</button>
+      <button type="button" data-a="cancel" class="rounded-full px-5 py-2 border border-blush">إلغاء</button>
+    </div>
+  </div>`;
+}
+
+function admSaveProduct() {
+  const f = $('#admForm');
+  const g = n => (f.querySelector(`[name="${n}"]`).value || '').trim();
+  const list = s => s.split(/[،,]/).map(x => x.trim()).filter(Boolean);
+  const price = Number(g('price'));
+  const oldRaw = g('old');
+  const old = oldRaw === '' ? 0 : Number(oldRaw);
+  const qtyRaw = g('qty');
+  const qty = Number(qtyRaw);
+  const colors = list(g('colors')), sizes = list(g('sizes'));
+  let err = '';
+  if (g('name').length < 2) err = 'أدخلي اسم المنتج (حرفان على الأقل)';
+  else if (!Number.isInteger(price) || price <= 0) err = 'السعر يجب أن يكون رقماً صحيحاً أكبر من صفر';
+  else if (old && (!Number.isInteger(old) || old <= price)) err = 'السعر قبل الخصم يجب أن يكون أكبر من السعر الحالي، أو اتركيه فارغاً';
+  else if (qtyRaw === '' || !Number.isInteger(qty) || qty < 0) err = 'الكمية يجب أن تكون رقماً صحيحاً صفراً أو أكثر';
+  else if (!colors.length) err = 'أدخلي لوناً واحداً على الأقل';
+  else if (!sizes.length) err = 'أدخلي مقاساً واحداً على الأقل';
+  if (err) { $('#admErr').textContent = err; return; }
+
+  const existing = admin.editId ? prod(admin.editId) : null;
+  const data = {
+    name: g('name'), cat: g('cat'), desc: g('desc'), price, old, qty,
+    badge: g('badge') || null, colors, sizes, icon: g('icon') || '🛍️',
+    imgs: list(g('imgs')), kw: g('name').toLowerCase(),
+    added: existing ? existing.added : new Date().toISOString().slice(0, 10)
+  };
+  if (existing) Object.assign(existing, data);
+  else PRODUCTS.push({ id: Math.max(0, ...PRODUCTS.map(p => p.id)) + 1, ...data });
+  saveProducts();
+  admin.showForm = false; admin.editId = null;
+  refreshShop(); renderAdmin();
+  toast('تم حفظ المنتج');
+}
+
+function admDelete(id) {
+  const p = prod(id); if (!p) return;
+  if (!confirm(`حذف "${p.name}" نهائياً من المتجر؟`)) return;
+  PRODUCTS = PRODUCTS.filter(x => x.id !== id);
+  cart = cart.filter(i => i.id !== id);
+  favs = favs.filter(x => x !== id); store('mirea_fav', favs);
+  saveProducts(); persistCart(); refreshShop(); renderAdmin();
+  toast('تم حذف المنتج');
+}
+
+function admSetQty(id, val) {
+  const p = prod(id); const n = Number(val);
+  if (val === '' || !Number.isInteger(n) || n < 0) {
+    toast('الكمية يجب أن تكون رقماً صحيحاً صفراً أو أكثر', 'err');
+    return renderAdmin();
+  }
+  p.qty = n;
+  cart.forEach(i => { if (i.id === p.id && i.qty > n) i.qty = n; });
+  cart = cart.filter(i => i.qty > 0);
+  saveProducts(); persistCart(); refreshShop(); renderAdmin();
+}
+
+function admOrders() {
+  return `<div class="flex gap-2 mb-3 flex-wrap items-center">
+    <input data-a-search type="search" placeholder="ابحثي برقم الطلب أو الاسم أو الهاتف" value="${esc(admin.q)}" class="field flex-1 min-w-[220px]">
+    <span class="text-sm text-charcoal/60">إجمالي الطلبات على هذا الجهاز: ${orders.length}</span></div>
+    <div id="admList">${admOrdersList()}</div>`;
+}
+function admOrdersList() {
+  const q = admin.q.trim().toLowerCase();
+  const list = orders.filter(o => !q || o.no.toLowerCase().includes(q) || o.customer.name.toLowerCase().includes(q) || o.customer.phone.includes(q) || o.customer.wa.includes(q));
+  if (!list.length) return `<p class="text-center text-charcoal/60 py-8">لا توجد طلبات مطابقة على هذا الجهاز.</p>`;
+  return list.map(o => `<div class="bg-white rounded-2xl border border-blush p-4 mb-3">
+    <div class="flex justify-between flex-wrap gap-2">
+      <div><p class="font-black text-burgundy">${esc(o.no)}</p><p class="text-xs text-charcoal/60">${new Date(o.at).toLocaleString('ar')} · ${esc(o.via)}</p></div>
+      <select data-st="${esc(o.no)}" class="field w-auto py-1" aria-label="حالة الطلب">${ADM_STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+    </div>
+    <p class="text-sm mt-2">${esc(o.customer.name)} · <span dir="ltr">${esc(o.customer.phone)}</span> · ${esc(o.customer.city)}</p>
+    <p class="text-sm font-bold mt-1">الإجمالي: ${o.total == null ? money(o.sub) + ' + التوصيل' : money(o.total)}</p>
+    <details class="mt-2"><summary class="text-sm underline cursor-pointer">تفاصيل الطلب</summary>
+      <ul class="text-sm mt-2 space-y-1">${o.items.map(i => `<li>${esc(i.name)} · ${esc(i.color)} · ${esc(i.size)} × ${i.qty} = ${money(i.line)}</li>`).join('')}</ul>
+      <p class="text-xs mt-2 text-charcoal/70">${o.customer.delivery === 'home' ? esc(o.customer.address) : 'استلام من نقطة الاستلام'} · ${esc(o.customer.payment)}</p>
+      <p class="text-xs text-charcoal/70">ملاحظات: ${esc(o.customer.notes || 'لا توجد')}</p>
+    </details></div>`).join('');
+}
+
+function admStats() {
+  const active = orders.filter(o => o.status !== 'ملغي');
+  const sales = active.reduce((s, o) => s + o.sub, 0);
+  const newCount = orders.filter(o => o.status === 'جديد').length;
+  const sold = {};
+  active.forEach(o => o.items.forEach(i => { sold[i.name] = (sold[i.name] || 0) + i.qty; }));
+  const top = Object.entries(sold).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const card = (t, v) => `<div class="bg-white rounded-2xl border border-blush p-4"><p class="text-xs text-charcoal/60">${t}</p><p class="text-2xl font-black text-burgundy mt-1">${v}</p></div>`;
+  return `<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      ${card('إجمالي الطلبات', orders.length)}
+      ${card('طلبات جديدة', newCount)}
+      ${card('المبيعات (قبل التوصيل)', money(sales))}
+      ${card('منتجات منخفضة المخزون', PRODUCTS.filter(p => p.qty > 0 && p.qty <= 5).length)}
+    </div>
+    <h3 class="font-black mt-6 mb-2">الأكثر طلباً</h3>
+    ${top.length ? `<ol class="bg-white rounded-2xl border border-blush p-4 space-y-2 text-sm list-decimal pr-5">${top.map(([n, q]) => `<li>${esc(n)} — ${q} قطعة</li>`).join('')}</ol>` : `<p class="text-sm text-charcoal/60">لا توجد بيانات بعد.</p>`}
+    <p class="text-xs text-charcoal/60 mt-4">الأرقام من الطلبات المسجلة على هذا الجهاز فقط، وليست إحصائيات المتجر الكاملة.</p>`;
+}
+
+$('#adminView').addEventListener('click', e => {
+  const t = e.target.closest('[data-a],[data-tab]'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { admin.tab = d.tab; admin.showForm = false; admin.editId = null; return renderAdmin(); }
+  if (d.a === 'close') return closeAdmin();
+  if (d.a === 'new') { admin.showForm = true; admin.editId = null; return renderAdmin(); }
+  if (d.a === 'edit') { admin.showForm = true; admin.editId = +d.id; return renderAdmin(); }
+  if (d.a === 'cancel') { admin.showForm = false; admin.editId = null; return renderAdmin(); }
+  if (d.a === 'save') return admSaveProduct();
+  if (d.a === 'del') return admDelete(+d.id);
+});
+$('#adminView').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.qty !== undefined) return admSetQty(+t.dataset.qty, t.value);
+  if (t.dataset.st !== undefined) {
+    const o = orders.find(x => x.no === t.dataset.st);
+    if (o) { o.status = t.value; store('mirea_orders', orders); toast('تم تحديث حالة الطلب'); renderAdmin(); }
+  }
+});
+$('#adminView').addEventListener('input', e => {
+  if (e.target.dataset.aSearch !== undefined) { admin.q = e.target.value; $('#admList').innerHTML = admOrdersList(); }
+});
+window.addEventListener('hashchange', () => { if (location.hash === '#admin') openAdmin(); });
+
+
+/* ============ INIT ============ */
+const waGeneral = waLink('مرحباً MIREA STYLE، أريد الاستفسار عن منتجاتكم.');
+$('#waFloat').href = waGeneral; $('#waContact').href = waGeneral;
+['instagram', 'facebook', 'tiktok'].forEach(k => {
+  const el = $(`#s-${k}`);
+  if (CONFIG.social[k]) el.href = CONFIG.social[k];
+  else { el.removeAttribute('href'); el.classList.add('opacity-50'); el.title = 'الرابط يُضاف لاحقاً'; }
+});
+renderCategories(); renderChips(); renderProducts(); renderCart(); initPayments();
+const fc = favs.length; $('#favCount').textContent = fc; $('#favCount').classList.toggle('hidden', !fc);
+const hash = location.hash.match(/^#p(\d+)$/); if (hash) openProduct(+hash[1]);
+if (location.hash === '#admin') openAdmin();
+</script>
+</body>
+</html>
