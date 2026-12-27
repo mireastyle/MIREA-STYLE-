@@ -387,7 +387,8 @@ const CATS = [
   { key: 'accessories', name: 'الإكسسوارات', icon: '💍' },
   { key: 'shoes', name: 'الأحذية', icon: '👠' },
   { key: 'beauty', name: 'الجمال والعناية', icon: '🌸' },
-  { key: 'perfumes', name: 'العطور', icon: '🧴' }
+  { key: 'perfumes', name: 'العطور', icon: '🧴' },
+  { key: 'niqab', name: 'النقابات', icon: '🧕' }
 ];
 const SEED_PRODUCTS = [
   { id: 1, name: 'فستان ساتان أنيق', cat: 'clothes', desc: 'قصة عصرية وخامة ناعمة تناسب المناسبات.', kw: 'فستان سهرة', price: 85000, old: 99000, colors: ['عنابي', 'وردي', 'أسود'], sizes: ['S', 'M', 'L', 'XL'], qty: 12, badge: 'offer', added: '2026-12-01', icon: '👗', imgs: [] },
@@ -416,6 +417,8 @@ const SEED_PRODUCTS = [
   { id: 24, name: 'PINKY POUR FEMME - BA', cat: 'perfumes', desc: 'ماء عطر نسائي 100 مل.', kw: 'pinky pour femme نسائي', price: 0, old: 0, colors: ['افتراضي'], sizes: ['100 مل'], qty: 0, badge: null, added: '2026-12-24', icon: '🧴', imgs: ['perfumes/p24.jpg'] },
   { id: 25, name: 'COLOUR ME PURPLE FEMME', cat: 'perfumes', desc: 'ماء عطر نسائي.', kw: 'colour me purple femme نسائي', price: 0, old: 0, colors: ['افتراضي'], sizes: ['حسب العبوة'], qty: 0, badge: null, added: '2026-12-24', icon: '🧴', imgs: ['perfumes/p25.jpg'] },
   { id: 26, name: 'RAGHBA رغبة - لطافة', cat: 'perfumes', desc: 'ماء عطر 100 مل.', kw: 'raghba رغبة لطافة', price: 0, old: 0, colors: ['افتراضي'], sizes: ['100 مل'], qty: 0, badge: null, added: '2026-12-24', icon: '🧴', imgs: ['perfumes/p26.jpg'] },
+  { id: 27, name: 'نقاب ماليزي 3 قطع - أسود', cat: 'niqab', desc: 'نقاب ماليزي أنيق وعملي مكوّن من ثلاث قطع، بتصميم مريح وتغطية مرتبة مناسب للاستخدام اليومي. متوفر بجميع الألوان.', kw: 'نقاب ماليزي 3 قطع أسود', price: 85, old: 0, colors: ['أسود', 'جميع الألوان'], sizes: ['3 قطع'], qty: 0, badge: 'new', added: '2026-12-27', icon: '🧕', imgs: ['images/niqab-malaysian-black.webp'] },
+  { id: 28, name: 'نقاب ماليزي 3 قطع - تركواز', cat: 'niqab', desc: 'نقاب ماليزي أنيق وعملي مكوّن من ثلاث قطع، بتصميم مريح وتغطية مرتبة مناسب للاستخدام اليومي. متوفر بجميع الألوان.', kw: 'نقاب ماليزي 3 قطع تركواز', price: 85, old: 0, colors: ['تركواز', 'جميع الألوان'], sizes: ['3 قطع'], qty: 0, badge: 'new', added: '2026-12-27', icon: '🧕', imgs: ['images/niqab-malaysian-teal.webp'] },
 ];
 
 /* ============ HELPERS ============ */
@@ -433,7 +436,8 @@ const defaultF = () => ({ cat: 'all', q: '', min: '', max: '', stock: false, fav
 
 function loadProducts() {
   const saved = load('mirea_products_v2', null);
-  return Array.isArray(saved) && saved.length ? saved
+  return Array.isArray(saved) && saved.length
+    ? [...saved, ...SEED_PRODUCTS.filter(p => !saved.some(s => s.id === p.id)).map(p => ({ ...p, colors: [...p.colors], sizes: [...p.sizes], imgs: [...p.imgs] }))]
     : SEED_PRODUCTS.map(p => ({ ...p, colors: [...p.colors], sizes: [...p.sizes], imgs: [...p.imgs] }));
 }
 let PRODUCTS = loadProducts();
