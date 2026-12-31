@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6E1F2F">
+  <meta name="description" content="MIRÉA STYLE — متجر للأزياء والإكسسوارات النسائية.">
+  <title>MIRÉA STYLE | أناقتك تبدأ من هنا</title>
+  <style>
+    :root{
+      --burgundy:#6E1F2F;--burgundy-dark:#511522;--pink:#E8B9C5;
+      --pink-soft:#F8E9ED;--cream:#FFF9F3;--paper:#FFFFFF;
+      --ink:#30282A;--muted:#786E70;--line:#EADDE0;
+      --shadow:0 12px 35px rgba(72,28,40,.09);--radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    button,input,select,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer}
+    .container{width:min(1160px,calc(100% - 32px));margin-inline:auto}
+    .announcement{background:var(--burgundy);color:#fff;text-align:center;padding:7px 12px;font-size:12px}
+    header{position:sticky;top:0;z-index:30;background:rgba(255,249,243,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;min-width:0}
+    .brand img{width:58px;height:58px;object-fit:contain;border:0;background:transparent}
+    .brand-fallback{font-family:Georgia,serif;font-size:20px;letter-spacing:1px;color:var(--burgundy);font-weight:bold}
+    nav{display:flex;align-items:center;gap:22px;font-size:13px;color:#51474A}
+    nav a{transition:color .2s}nav a:hover{color:var(--burgundy)}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .icon-btn{position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--burgundy);display:grid;place-items:center}
+    .icon-btn svg{width:19px;height:19px}
+    .count{position:absolute;top:-4px;left:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:var(--burgundy);color:#fff;font-size:10px;display:grid;place-items:center}
+    .menu-btn{display:none}
+    .hero{padding:35px 0 22px}
+    .hero-panel{min-height:370px;border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;background:linear-gradient(120deg,#F7E3E8 0%,#FCEFF1 52%,#F4D9E0 100%);padding:clamp(25px,5vw,65px)}
+    .hero-copy{position:relative;z-index:2;max-width:520px}
+    .eyebrow{color:var(--burgundy);font-size:12px;font-weight:bold;letter-spacing:2px}
+    h1{font-family:Georgia,serif;color:var(--burgundy);font-size:clamp(38px,6vw,66px);line-height:1.12;margin:12px 0}
+    .hero-copy p{color:#65565A;max-width:420px;margin:0 0 24px}
+    .hero-art{height:280px;display:flex;align-items:center;justify-content:center;position:relative}
+    .hero-art:before{content:"";width:min(290px,75%);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.52);position:absolute}
+    .hero-art .art-mark{position:relative;color:var(--burgundy);font-family:Georgia,serif;text-align:center}
+    .art-mark strong{font-size:clamp(34px,5vw,54px);display:block;letter-spacing:3px}
+    .art-mark span{font-size:12px;letter-spacing:3px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 22px;background:var(--burgundy);color:white;font-weight:bold;font-size:13px;transition:transform .2s,background .2s}
+    .btn:hover{background:var(--burgundy-dark);transform:translateY(-2px)}
+    .btn-light{background:#fff;color:var(--burgundy);border:1px solid var(--line)}
+    .btn-light:hover{background:var(--pink-soft);color:var(--burgundy)}
+    .section{padding:44px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+    .section-head h2{font-size:25px;color:var(--burgundy);margin:0}
+    .section-head p{font-size:13px;color:var(--muted);margin:3px 0 0}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .category{border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px 12px;text-align:center;color:var(--burgundy);font-weight:bold;transition:.2s}
+    .category:hover,.category.active{background:var(--pink-soft);border-color:var(--pink);transform:translateY(-2px)}
+    .category .cat-icon{width:42px;height:42px;border-radius:50%;margin:0 auto 7px;background:var(--pink-soft);display:grid;place-items:center;font-size:20px}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .search-wrap{position:relative;flex:1;min-width:180px}
+    .search-wrap input{width:100%;height:45px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 42px 0 14px;outline:none}
+    .search-wrap svg{position:absolute;right:14px;top:13px;width:18px;color:var(--muted)}
+    select,.field input,.field textarea{border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 12px;outline:none;width:100%;color:var(--ink)}
+    select:focus,.field input:focus,.field textarea:focus,.search-wrap input:focus{border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(110,31,47,.08)}
+    .toolbar select{width:auto;min-width:145px;height:45px}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .product-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0;box-shadow:0 4px 15px rgba(72,28,40,.035)}
+    .product-photo{aspect-ratio:4/4.5;background:linear-gradient(145deg,#F8E9ED,#FDF8F5);display:grid;place-items:center;overflow:hidden;position:relative}
+    .product-photo img{width:100%;height:100%;object-fit:cover}
+    .photo-placeholder{font-size:12px;color:#9B858B;text-align:center;padding:12px}
+    .fav-btn{position:absolute;top:10px;left:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--burgundy);font-size:19px}
+    .product-info{padding:13px}
+    .product-info h3{font-size:14px;margin:0 0 5px;color:var(--ink)}
+    .product-meta{font-size:11px;color:var(--muted)}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+    .price{font-size:13px;color:var(--burgundy);font-weight:bold}
+    .add-btn{border:0;background:var(--burgundy);color:white;border-radius:10px;padding:8px 11px;font-size:11px}
+    .empty{background:#fff;border:1px dashed #D9C3C9;border-radius:18px;padding:35px 16px;text-align:center;color:var(--muted);grid-column:1/-1}
+    .empty strong{display:block;color:var(--burgundy);margin-bottom:5px}
+    .story{background:var(--pink-soft);border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+    .story h2{color:var(--burgundy);margin:0 0 8px}.story p{color:#66595C;margin:0;font-size:14px}
+    .story-mark{text-align:center;font-family:Georgia,serif;color:var(--burgundy);font-size:clamp(30px,5vw,48px);letter-spacing:3px}
+    .contact{background:var(--burgundy);color:#fff;border-radius:24px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .contact h2{margin:0 0 5px}.contact p{margin:0;color:#F2DDE2;font-size:13px}
+    footer{margin-top:42px;background:#2D2426;color:#F9EDF0;padding:32px 0 20px}
+    .footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+    .footer-brand{font-family:Georgia,serif;font-size:23px;letter-spacing:2px}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#E6D5D9}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:24px;padding-top:14px;font-size:11px;color:#CBBCC0}
+    .overlay{position:fixed;inset:0;background:rgba(24,15,18,.5);z-index:60;opacity:0;visibility:hidden;transition:.2s}
+    .overlay.show{opacity:1;visibility:visible}
+    .drawer{position:fixed;z-index:61;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--cream);padding:20px;overflow:auto;transform:translateX(-105%);transition:transform .25s}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}
+    .drawer-head h2{color:var(--burgundy);font-size:20px;margin:0}
+    .close-btn{border:0;background:transparent;color:var(--burgundy);font-size:26px}
+    .cart-row{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+    .cart-thumb{width:62px;height:68px;border-radius:9px;background:var(--pink-soft);overflow:hidden;display:grid;place-items:center;font-size:10px;color:var(--muted)}
+    .cart-thumb img{width:100%;height:100%;object-fit:cover}
+    .cart-row h4{font-size:13px;margin:0 0 3px}
+    .cart-row small{color:var(--muted);font-size:11px}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+    .qty button{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--burgundy)}
+    .remove{border:0;background:none;color:#A14D5D;font-size:11px;padding:3px}
+    .cart-total{display:flex;justify-content:space-between;padding:17px 0;font-weight:bold;color:var(--burgundy)}
+    .drawer .btn{width:100%}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    .field label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px;color:#51474A}
+    .field textarea{min-height:75px;resize:vertical}
+    .required{color:#B23B50}
+    .form-note{font-size:11px;color:var(--muted);margin:12px 0}
+    .toast{position:fixed;bottom:20px;right:50%;transform:translate(50%,20px);background:#33272A;color:#fff;padding:10px 17px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+    .toast.show{opacity:1;transform:translate(50%,0)}
+    .mobile-nav{display:none}
+    @media(max-width:850px){
+      nav{gap:12px;font-size:12px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .hero-panel{min-height:320px}.hero-art{height:220px}
+    }
+    @media(max-width:620px){
+      html{scroll-padding-top:75px}.container{width:calc(100% - 24px)}
+      .announcement{font-size:11px}.header-inner{min-height:62px}
+      .brand img{width:49px;height:49px}.brand-fallback{font-size:17px}
+      nav{display:none}.menu-btn{display:grid}
+      .hero{padding-top:17px}.hero-panel{grid-template-columns:1fr;min-height:0;padding:26px 21px 18px;text-align:center;border-radius:21px}
+      .hero-copy{margin:auto}.hero-copy p{margin-inline:auto;font-size:13px}
+      h1{font-size:43px}.hero-art{height:145px;order:-1}.hero-art:before{width:145px}
+      .art-mark strong{font-size:28px}.art-mark span{font-size:9px}
+      .section{padding:30px 0}.section-head h2{font-size:21px}.section-head p{font-size:11px}
+      .categories{grid-template-columns:repeat(2,1fr);gap:9px}.category{padding:12px 8px;font-size:12px}
+      .category .cat-icon{width:35px;height:35px;font-size:17px}
+      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .product-info{padding:10px}.product-info h3{font-size:12px}.product-bottom{align-items:flex-start;flex-direction:column}
+      .add-btn{width:100%;padding:9px}.price{font-size:12px}
+      .story{grid-template-columns:1fr;padding:23px;text-align:center;gap:12px}
+      .contact{padding:23px;align-items:flex-start;flex-direction:column}
+      .footer-inner{flex-direction:column}.footer-links{gap:13px}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .drawer{padding:16px}.toolbar select{flex:1;min-width:0}
+      .mobile-nav{display:flex;position:fixed;z-index:25;bottom:10px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:40px;padding:7px;gap:5px}
+      .mobile-nav a{font-size:11px;padding:7px 11px;border-radius:25px;color:var(--burgundy)}
+      body{padding-bottom:55px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">MIRÉA STYLE · كل ما يعبر عن أناقتك في مكان واحد</div>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="MIRÉA STYLE - الرئيسية">
+        <img src="../images/logo.jpg" alt="شعار ميريا ستايل" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+        <span class="brand-fallback" hidden>MIRÉA STYLE</span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="favoritesShortcut" aria-label="المفضلة" title="المفضلة">♡<span class="count" id="favCount">0</span></button>
+        <button class="icon-btn" id="cartOpen" aria-label="السلة" title="سلة التسوق">🛍<span class="count" id="cartCount">0</span></button>
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="عرض الأقسام">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">YOUR STYLE. YOUR WORLD.</span>
+            <h1>MIRÉA<br>STYLE</h1>
+            <p>اكتشفي اختيارات تعبّر عن ذوقك وأناقتك. تجربة تسوق سهلة، وتفاصيل نهتم بها لأجلك.</p>
+            <a class="btn" href="#products">تصفحي المنتجات <span aria-hidden="true">←</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-mark"><strong>MIRÉA</strong><span>STYLE · YOUR WORLD</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head"><div><h2>تسوّقي حسب القسم</h2><p>اختاري القسم للوصول إلى ما تبحثين عنه.</p></div></div>
+        <div class="categories" id="categoryList">
+          <button class="category active" data-category="الكل"><span class="cat-icon">✧</span>كل المنتجات</button>
+          <button class="category" data-category="ملابس"><span class="cat-icon">♧</span>ملابس</button>
+          <button class="category" data-category="نظارات"><span class="cat-icon">◉</span>نظارات</button>
+          <button class="category" data-category="حقائب"><span class="cat-icon">▱</span>حقائب</button>
+          <button class="category" data-category="إكسسوارات"><span class="cat-icon">◇</span>إكسسوارات</button>
+          <button class="category" data-category="جمال وعناية"><span class="cat-icon">✿</span>جمال وعناية</button>
+          <button class="category" data-category="أحذية"><span class="cat-icon">⌁</span>أحذية</button>
+          <button class="category" data-category="أخرى"><span class="cat-icon">♡</span>أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head"><div><h2>منتجاتنا</h2><p>تعرّفي على المنتجات المتاحة في المتجر.</p></div></div>
+        <div class="toolbar">
+          <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" type="search" placeholder="ابحثي عن منتج..." aria-label="البحث عن منتج"></label>
+          <select id="categoryFilter" aria-label="تصفية حسب القسم">
+            <option value="الكل">كل الأقسام</option><option>ملابس</option><option>نظارات</option><option>حقائب</option><option>إكسسوارات</option><option>جمال وعناية</option><option>أحذية</option><option>أخرى</option>
+          </select>
+          <button class="btn btn-light" id="showFavorites">♡ المفضلة</button>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="story">
+          <div><h2>عن MIRÉA STYLE</h2><p>مساحة تجمع اختيارات الأزياء والإكسسوارات النسائية في تجربة تسوق بسيطة وأنيقة. نعمل على تقديم تفاصيل واضحة لتسهيل اختيارك والتواصل معنا.</p></div>
+          <div class="story-mark">MIRÉA STYLE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact">
+          <div><h2>يسعدنا تواصلك معنا</h2><p>للاستفسار عن المنتجات والطلبات، تواصلي معنا عبر واتساب.</p></div>
+          <a class="btn btn-light" href="https://wa.me/249114748816" target="_blank" rel="noopener">تواصلي عبر واتساب ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div><div class="footer-brand">MIRÉA STYLE</div><div style="font-size:12px;color:#D7C6CA">Your Style. Your World.</div></div>
+        <div class="footer-links"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a><a href="https://wa.me/249114748816" target="_blank" rel="noopener">واتساب</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> MIRÉA STYLE. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="تنقل سريع"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#contact">تواصل</a></nav>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true">
+    <div class="drawer-head"><h2>سلة التسوق</h2><button class="close-btn" id="cartClose" aria-label="إغلاق">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>الإجمالي</span><span id="cartTotal">غير متاح</span></div>
+    <button class="btn" id="checkoutOpen">متابعة وإدخال بيانات الطلب</button>
+    <p class="form-note">لا تُضاف قيمة للمنتج قبل إدخال سعره الفعلي.</p>
+  </aside>
+
+  <aside class="drawer" id="checkoutDrawer" aria-label="بيانات الطلب" aria-hidden="true">
+    <div class="drawer-head"><h2>بيانات الطلب</h2><button class="close-btn" id="checkoutClose" aria-label="إغلاق">×</button></div>
+    <form id="orderForm">
+      <div class="form-grid">
+        <div class="field full"><label for="customerName">اسم العميلة <span class="required">*</span></label><input id="customerName" name="customerName" autocomplete="name" required></div>
+        <div class="field"><label for="phone">رقم الهاتف <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" required></div>
+        <div class="field"><label for="whatsapp">رقم واتساب <span class="required">*</span></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" required></div>
+        <div class="field"><label for="state">الولاية <span class="required">*</span></label><input id="state" name="state" required></div>
+        <div class="field"><label for="city">المدينة <span class="required">*</span></label><input id="city" name="city" required></div>
+        <div class="field full"><label for="address">العنوان بالتفصيل <span class="required">*</span></label><textarea id="address" name="address" required></textarea></div>
+        <div class="field"><label for="receive">طريقة الاستلام <span class="required">*</span></label><select id="receive" name="receive" required><option value="">اختاري</option><option>توصيل</option><option>استلام يدوي</option></select></div>
+        <div class="field"><label for="payment">طريقة الدفع <span class="required">*</span></label><select id="payment" name="payment" required><option value="">اختاري</option><option>نقداً</option><option>تحويل بنكي</option><option>الاتفاق عبر واتساب</option></select></div>
+        <div class="field full"><label for="notes">ملاحظات</label><textarea id="notes" name="notes" placeholder="أي تفاصيل إضافية (اختياري)"></textarea></div>
+      </div>
+      <p class="form-note">سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك لمراجعتها وإرسالها بنفسك.</p>
+      <button class="btn" type="submit">إرسال تفاصيل الطلب عبر واتساب</button>
+    </form>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    "use strict";
+
+    // أضيفي المنتجات الفعلية هنا فقط. اتركي price = null حتى تتوفر الأسعار.
+    // مثال بنية المنتج: {id:"item-1",name:"اسم المنتج",category:"ملابس",price:null,image:"images/file.jpg",description:"وصف المنتج"}
+    const PRODUCTS = [
+      {id:"niqab-black",name:"نقاب ماليزي أسود",category:"أخرى",price:null,image:"../images/niqab-malaysian-black.webp",description:"نقاب ماليزي باللون الأسود."},
+      {id:"niqab-teal",name:"نقاب ماليزي تركواز",category:"أخرى",price:null,image:"../images/niqab-malaysian-teal.webp",description:"نقاب ماليزي باللون التركواز."}
+    ];
+
+    const WHATSAPP_NUMBER = "249114748816";
+    const CART_KEY = "mirea_style_cart_v1";
+    const FAV_KEY = "mirea_style_favorites_v1";
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+
+    let cart = loadJSON(CART_KEY, {});
+    let favorites = new Set(loadJSON(FAV_KEY, []));
+    let selectedCategory = "الكل";
+    let favoritesOnly = false;
+
+    function loadJSON(key, fallback) {
+      try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+      catch { return fallback; }
+    }
+    function saveState() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+    }
+    function money(value) {
+      return Number.isFinite(value) && value >= 0 ? `${new Intl.NumberFormat("ar").format(value)} ج.س` : "السعر يحدد لاحقاً";
+    }
+    function productById(id) { return PRODUCTS.find(p => String(p.id) === String(id)); }
+    function safeText(value) { return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+
+    function renderProducts() {
+      const query = $("#searchInput").value.trim().toLocaleLowerCase("ar");
+      const category = $("#categoryFilter").value;
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCategory = category === "الكل" || p.category === category;
+        const matchesSearch = `${p.name} ${p.category} ${p.description || ""}`.toLocaleLowerCase("ar").includes(query);
+        return matchesCategory && matchesSearch && (!favoritesOnly || favorites.has(String(p.id)));
+      });
+      const grid = $("#productGrid");
+      if (!filtered.length) {
+        const message = PRODUCTS.length ? "لا توجد منتجات تطابق البحث أو التصفية." : "لم تتم إضافة المنتجات بعد.";
+        grid.innerHTML = `<div class="empty"><strong>${message}</strong><span>ستظهر المنتجات هنا بعد إضافتها إلى قائمة المنتجات في ملف الموقع.</span></div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const id = safeText(p.id);
+        const image = p.image ? `<img src="${safeText(p.image)}" alt="${safeText(p.name)}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'photo-placeholder',textContent:'الصورة غير متاحة'}))">` : `<span class="photo-placeholder">الصورة غير مضافة</span>`;
+        return `<article class="product-card">
+          <div class="product-photo">${image}<button class="fav-btn" data-fav="${id}" aria-label="إضافة إلى المفضلة" aria-pressed="${favorites.has(String(p.id))}">${favorites.has(String(p.id)) ? "♥" : "♡"}</button></div>
+          <div class="product-info"><h3>${safeText(p.name)}</h3><div class="product-meta">${safeText(p.category || "منتج")}</div>
+          <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" data-add="${id}">أضيفي للسلة</button></div></div>
+        </article>`;
+      }).join("");
+    }
+
+    function cartEntries() {
+      return Object.entries(cart).map(([id, quantity]) => ({product:productById(id), id, quantity:Number(quantity)}))
+        .filter(x => x.product && Number.isInteger(x.quantity) && x.quantity > 0);
+    }
+    function totals() {
+      const entries = cartEntries();
+      const count = entries.reduce((sum, x) => sum + x.quantity, 0);
+      const hasUnknown = entries.some(x => !Number.isFinite(x.product.price) || x.product.price === null);
+      const total = hasUnknown ? null : entries.reduce((sum, x) => sum + x.product.price * x.quantity, 0);
+      return {entries,count,total};
+    }
+    function renderCart() {
+      const {entries,count,total} = totals();
+      $("#cartCount").textContent = count;
+      $("#favCount").textContent = favorites.size;
+      $("#cartTotal").textContent = total === null ? "يحدد بعد إضافة الأسعار" : money(total);
+      $("#cartItems").innerHTML = entries.length ? entries.map(({product:p,quantity}) => `
+        <div class="cart-row">
+          <div class="cart-thumb">${p.image ? `<img src="${safeText(p.image)}" alt="" loading="lazy">` : "صورة"}</div>
+          <div><h4>${safeText(p.name)}</h4><small>${money(p.price)}</small><div class="qty">
+            <button data-qty="${safeText(p.id)}" data-change="1" aria-label="زيادة الكمية">+</button><span>${quantity}</span>
+            <button data-qty="${safeText(p.id)}" data-change="-1" aria-label="تقليل الكمية">−</button>
+          </div></div>
+          <button class="remove" data-remove="${safeText(p.id)}">حذف</button>
+        </div>`).join("") : `<div class="empty"><strong>سلتك فارغة حالياً</strong><span>أضيفي المنتجات التي ترغبين بها لتظهر هنا.</span></div>`;
+      $("#checkoutOpen").disabled = !entries.length;
+      $("#checkoutOpen").style.opacity = entries.length ? "1" : ".5";
+    }
+
+    function setDrawer(drawerId, open) {
+      const drawer = document.getElementById(drawerId);
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      $("#overlay").classList.toggle("show", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    function closeDrawers() {
+      ["cartDrawer","checkoutDrawer"].forEach(id => setDrawer(id,false));
+    }
+    function toast(message) {
+      const el = $("#toast"); el.textContent = message; el.classList.add("show");
+      window.clearTimeout(toast.timer); toast.timer = window.setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    $("#productGrid").addEventListener("click", event => {
+      const add = event.target.closest("[data-add]");
+      const fav = event.target.closest("[data-fav]");
+      if (add) {
+        const p = productById(add.dataset.add); if (!p) return;
+        cart[p.id] = (cart[p.id] || 0) + 1; saveState(); renderCart(); toast("أُضيف المنتج إلى السلة");
+      }
+      if (fav) {
+        const id = fav.dataset.fav;
+        favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+        saveState(); renderProducts(); renderCart();
+      }
+    });
+    $("#cartItems").addEventListener("click", event => {
+      const qty = event.target.closest("[data-qty]");
+      const remove = event.target.closest("[data-remove]");
+      if (qty) {
+        const id = qty.dataset.qty; cart[id] = (cart[id] || 0) + Number(qty.dataset.change);
+        if (cart[id] <= 0) delete cart[id];
+        saveState(); renderCart();
+      }
+      if (remove) { delete cart[remove.dataset.remove]; saveState(); renderCart(); }
+    });
+    $("#searchInput").addEventListener("input", renderProducts);
+    $("#categoryFilter").addEventListener("change", () => {
+      selectedCategory = $("#categoryFilter").value;
+      $$(".category").forEach(b => b.classList.toggle("active", b.dataset.category === selectedCategory));
+      renderProducts();
+    });
+    $("#categoryList").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]"); if (!button) return;
+      selectedCategory = button.dataset.category; $("#categoryFilter").value = selectedCategory;
+      $$(".category").forEach(b => b.classList.toggle("active", b === button));
+      $("#products").scrollIntoView({behavior:"smooth"}); renderProducts();
+    });
+    $("#showFavorites").addEventListener("click", () => {
+      favoritesOnly = !favoritesOnly; $("#showFavorites").textContent = favoritesOnly ? "عرض الكل" : "♡ المفضلة"; renderProducts();
+    });
+    $("#favoritesShortcut").addEventListener("click", () => {
+      favoritesOnly = true; $("#showFavorites").textContent = "عرض الكل"; renderProducts();
+      $("#products").scrollIntoView({behavior:"smooth"});
+    });
+    $("#cartOpen").addEventListener("click", () => setDrawer("cartDrawer",true));
+    $("#cartClose").addEventListener("click", closeDrawers);
+    $("#checkoutClose").addEventListener("click", () => setDrawer("checkoutDrawer",false));
+    $("#overlay").addEventListener("click", closeDrawers);
+    $("#checkoutOpen").addEventListener("click", () => {
+      if (!totals().entries.length) return;
+      setDrawer("cartDrawer",false); setDrawer("checkoutDrawer",true);
+    });
+    $("#menuToggle").addEventListener("click", () => {
+      const links = ["#home","#categories","#products","#about","#contact"];
+      const target = prompt("اكتبي رقم القسم: 1 الرئيسية، 2 الأقسام، 3 المنتجات، 4 من نحن، 5 تواصل");
+      const index = Number(target)-1;
+      if (Number.isInteger(index) && links[index]) document.querySelector(links[index]).scrollIntoView({behavior:"smooth"});
+    });
+
+    $("#orderForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const {entries,total} = totals();
+      if (!entries.length) { toast("السلة فارغة"); return; }
+      const data = new FormData(form);
+      const lines = entries.map(({product:p,quantity}) =>
+        `- ${p.name} | الكمية: ${quantity} | سعر الوحدة: ${money(p.price)} | المجموع: ${Number.isFinite(p.price) ? money(p.price*quantity) : "غير محدد"}`
+      );
+      const message = [
+        "طلب جديد من متجر MIRÉA STYLE",
+        "",
+        `الاسم: ${data.get("customerName")}`,
+        `رقم الهاتف: ${data.get("phone")}`,
+        `رقم واتساب: ${data.get("whatsapp")}`,
+        "",
+        "المنتجات:",
+        ...lines,
+        "",
+        `الإجمالي: ${total === null ? "غير محدد حتى إدخال أسعار جميع المنتجات" : money(total)}`,
+        "",
+        `الولاية: ${data.get("state")}`,
+        `المدينة: ${data.get("city")}`,
+        `العنوان بالتفصيل: ${data.get("address")}`,
+        `طريقة الاستلام: ${data.get("receive")}`,
+        `طريقة الدفع: ${data.get("payment")}`,
+        `ملاحظات: ${data.get("notes") || "لا توجد"}`
+      ].join("\n");
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+    renderProducts(); renderCart();
+  </script>
+</body>
+</html>
